@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>设置 · 古籍文本智能纠错审核系统</title>
+<script src="config.js"></script>
+<script src="ui.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    background: #f4f1ea;
+    color: #2b2b2b;
+    padding: 20px;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  header {
+    background: #8b1e1e;
+    color: #fff;
+    padding: 16px 22px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  header h1 { font-size: 20px; font-weight: 600; }
+  header a {
+    color: #fff; text-decoration: none; font-size: 13px;
+    border: 1px solid rgba(255,255,255,.6); padding: 5px 13px; border-radius: 5px;
+  }
+  header a:hover { background: rgba(255,255,255,.18); }
+
+  .card {
+    background: #fff; border: 1px solid #ddd6c8; border-radius: 10px;
+    padding: 22px 24px; margin-bottom: 16px;
+  }
+  .card h2 {
+    font-size: 15px; color: #5a4632; margin-bottom: 16px;
+    padding-bottom: 10px; border-bottom: 1px solid #eee6d8;
+  }
+  .field { margin-bottom: 18px; }
+  .field label { display: block; font-size: 13px; color: #6b5d4a; margin-bottom: 7px; }
+  .field select, .field input[type="color"] {
+    padding: 9px 12px; font-size: 14px; border: 1px solid #e2d9c9; border-radius: 6px;
+    background: #fff; color: #2b2018; font-family: inherit;
+  }
+  .field select { width: 100%; }
+  .field input[type="color"] { width: 70px; height: 40px; padding: 2px; cursor: pointer; }
+  .field .hint { display: block; font-size: 11px; color: #b0a590; margin-top: 5px; }
+
+  .preview {
+    border: 1px dashed #e2d9c9; border-radius: 8px; padding: 16px; margin-bottom: 18px;
+    font-size: 16px; color: #2b2b2b; background: #faf7f1;
+  }
+  .preview .p-title { font-weight: 600; font-size: 18px; margin-bottom: 8px; }
+
+  .btn-save {
+    background: #8b1e1e; color: #fff; border: none; border-radius: 6px;
+    padding: 11px 30px; font-size: 14px; cursor: pointer; letter-spacing: 3px;
+  }
+  .btn-save:hover { background: #701515; }
+  .btn-reset {
+    background: #e8e2d5; color: #4a3f30; border: none; border-radius: 6px;
+    padding: 11px 20px; font-size: 14px; cursor: pointer; margin-left: 8px;
+  }
+
+  .version-row { display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: #3a3228; }
+  .version-row b { color: #8b1e1e; font-size: 16px; }
+
+  .toast {
+    position: fixed; top: 18px; left: 50%; transform: translateX(-50%);
+    background: #333; color: #fff; padding: 10px 22px; border-radius: 8px;
+    font-size: 14px; opacity: 0; pointer-events: none; transition: opacity .3s; z-index: 200;
+  }
+  .toast.show { opacity: 1; }
+
+  .help-tutorial h3, .help-contact h3 { font-size: 14px; color: #5a4632; margin: 14px 0 8px; }
+  .help-tutorial h3:first-child { margin-top: 0; }
+  .help-tutorial ol { padding-left: 22px; font-size: 13px; line-height: 2; color: #3a3228; }
+  .help-contact p { font-size: 14px; line-height: 1.9; color: #3a3228; }
+  .help-contact b { color: #8b1e1e; letter-spacing: 1px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>设置</h1>
+  <a href="app.html">← 返回工作台</a>
+</header>
+
+<div class="card">
+  <h2>界面设置</h2>
+
+  <div class="field">
+    <label>字体大小</label>
+    <select id="setSize">
+      <option value="">默认（跟随浏览器）</option>
+      <option value="14">小（14px）</option>
+      <option value="16">中（16px）</option>
+      <option value="18">大（18px）</option>
+      <option value="20">特大（20px）</option>
+    </select>
+  </div>
+
+  <div class="field">
+    <label>字体颜色</label>
+    <input type="color" id="setColor" value="#2b2b2b">
+    <span class="hint">点击色块选择颜色</span>
+  </div>
+
+  <div class="field">
+    <label>字体（宋体 / 楷体）</label>
+    <select id="setFamily">
+      <option value="">默认（微软雅黑）</option>
+      <option value="SimSun">宋体</option>
+      <option value="KaiTi">楷体</option>
+    </select>
+  </div>
+
+  <div class="field">
+    <label>界面主题</label>
+    <select id="setDark">
+      <option value="">浅色</option>
+      <option value="dark">深色</option>
+    </select>
+    <span class="hint">深夜使用可切换深色，降低刺眼感</span>
+  </div>
+
+  <div class="preview" id="preview">
+    <div class="p-title">预览效果</div>
+    <div>子曰：學而時習之，不亦說乎？</div>
+  </div>
+
+  <button class="btn-save" id="btnSave">保 存</button>
+  <button class="btn-reset" id="btnReset">恢复默认</button>
+</div>
+
+<div class="card">
+  <h2>个人中心设置（隐私）</h2>
+  <div class="field">
+    <label>个人签名</label>
+    <select id="setHideSig">
+      <option value="0">公开（别人可看到）</option>
+      <option value="1">隐藏（别人看不到）</option>
+    </select>
+    <span class="hint">开启后，别人查看你的个人中心时看不到签名</span>
+  </div>
+  <div class="field">
+    <label>手机号</label>
+    <select id="setHidePhone">
+      <option value="0">公开（别人可看到）</option>
+      <option value="1">隐藏（别人看不到）</option>
+    </select>
+    <span class="hint">默认隐藏，保护隐私；UID 始终公开</span>
+  </div>
+  <button class="btn-save" id="btnSavePrivacy">保 存</button>
+</div>
+
+<div class="card">
+  <h2>关于</h2>
+  <div class="version-row">
+    <span>系统版本号</span>
+    <b id="versionNum">1.00</b>
+  </div>
+</div>
+
+<div class="card">
+  <h2>帮助与客服</h2>
+  <div class="help-tutorial">
+    <h3>软件使用教程</h3>
+    <ol>
+      <li>注册 / 登录：用 11 位手机号注册账号，密码至少 6 位且需同时含字母和数字。注册后自动分配唯一 UID。</li>
+      <li>识别古籍：进入工作台，选择古籍图片（支持竖排从右往左识别、繁体转简体），点击「开始识别」后文字直接导入原文。</li>
+      <li>修正可疑字：识别后可疑字会自动标出；点击原文任意字可手动框选，从候选字中挑选，或用「其他」手动填写。</li>
+      <li>断句：文本无标点时，可手动断句（单击=逗号、双击=句号、右键=冒号、长按 1 秒=自定义符号），或使用 AI 自动断句。</li>
+      <li>保存：点击「保存」，为内容命名并填写出处（选填），可存入草稿（可继续修改）或成果库（公开共享）。</li>
+      <li>成果库：支持标题 / 内容 / 作者 / 出处搜索（可锁定叠加多次筛选）、点赞、点击查看完整内容与图片。</li>
+      <li>个人中心：设置昵称、签名、头像，查看 UID 与浏览历史（最多保存一个月）。</li>
+      <li>设置：调整界面字体大小、颜色、字体（宋体 / 楷体）。</li>
+    </ol>
+  </div>
+  <div class="help-contact">
+    <h3>联系我们</h3>
+    <p>如有问题，请通过 GitHub Issues 反馈。</p>
+  </div>
+</div>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+// 需要登录才能访问
+if (!localStorage.getItem("gj_current_user") || !localStorage.getItem("gj_token")) {
+  location.replace("login.html");
+}
+function toast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(t._timer);
+  t._timer = setTimeout(function () { t.classList.remove("show"); }, 2000);
+}
+
+// 版本号显示（来自 ui.js 的 APP_VERSION）
+document.getElementById("versionNum").textContent = APP_VERSION;
+
+// 回填当前设置
+function fillSettings() {
+  const s = loadSettings();
+  if (s.size) document.getElementById("setSize").value = s.size;
+  if (s.color) document.getElementById("setColor").value = s.color;
+  if (s.family) document.getElementById("setFamily").value = s.family;
+  if (s.dark) document.getElementById("setDark").value = "dark";
+}
+fillSettings();
+
+// 实时预览
+function livePreview() {
+  const size = document.getElementById("setSize").value;
+  const color = document.getElementById("setColor").value;
+  const family = document.getElementById("setFamily").value;
+  const p = document.getElementById("preview");
+  if (size) p.style.fontSize = size + "px";
+  else p.style.fontSize = "16px";
+  p.style.color = color;
+  if (family) p.style.fontFamily = family + ",serif";
+  else p.style.fontFamily = '"Microsoft YaHei", sans-serif';
+}
+document.getElementById("setSize").onchange = livePreview;
+document.getElementById("setColor").oninput = livePreview;
+document.getElementById("setFamily").onchange = livePreview;
+livePreview();
+
+// 保存
+document.getElementById("btnSave").onclick = function () {
+  const settings = {
+    size: document.getElementById("setSize").value,
+    color: document.getElementById("setColor").value,
+    family: document.getElementById("setFamily").value,
+    dark: document.getElementById("setDark").value === "dark"
+  };
+  localStorage.setItem("gj_settings", JSON.stringify(settings));
+  applySettings();
+  toast("设置已保存");
+};
+
+// 恢复默认
+document.getElementById("btnReset").onclick = function () {
+  localStorage.removeItem("gj_settings");
+  document.getElementById("setSize").value = "";
+  document.getElementById("setColor").value = "#2b2b2b";
+  document.getElementById("setFamily").value = "";
+  document.getElementById("setDark").value = "";
+  applySettings();
+  livePreview();
+  toast("已恢复默认设置");
+};
+
+// 个人中心隐私设置
+const CUR_PHONE = localStorage.getItem("gj_current_user");
+if (CUR_PHONE) {
+  fetch("/api/accounts/" + encodeURIComponent(CUR_PHONE))
+    .then(r => r.json())
+    .then(d => {
+      const acc = d.account || {};
+      document.getElementById("setHideSig").value = acc.hide_signature ? "1" : "0";
+      document.getElementById("setHidePhone").value = acc.hide_phone ? "1" : "0";
+    })
+    .catch(() => {});
+}
+document.getElementById("btnSavePrivacy").onclick = function () {
+  if (!CUR_PHONE) { toast("请先登录"); return; }
+  fetch("/api/accounts", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      phone: CUR_PHONE,
+      hide_signature: document.getElementById("setHideSig").value === "1" ? 1 : 0,
+      hide_phone: document.getElementById("setHidePhone").value === "1" ? 1 : 0
+    })
+  }).then(r => r.json()).then(() => toast("隐私设置已保存")).catch(() => toast("保存失败"));
+};
+</script>
+</body>
+</html>

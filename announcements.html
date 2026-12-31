@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="config.js"></script>
+<script src="ui.js"></script>
+<title>公告 · 古籍文本智能纠错审核系统</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    background: #f4f1ea;
+    color: #2b2b2b;
+    padding: 20px;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; }
+  header {
+    background: #8b1e1e;
+    color: #fff;
+    padding: 16px 22px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  header h1 { font-size: 20px; }
+  header a { color: #fff; text-decoration: none; font-size: 13px; border: 1px solid rgba(255,255,255,.6); padding: 5px 13px; border-radius: 5px; }
+  header a:hover { background: rgba(255,255,255,.18); }
+
+  .card {
+    background: #fff;
+    border: 1px solid #ddd6c8;
+    border-radius: 10px;
+    padding: 22px 24px;
+    margin-bottom: 16px;
+  }
+  .card h2 { font-size: 15px; color: #5a4632; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid #eee6d8; }
+
+  /* 发布区 */
+  #annContent {
+    width: 100%;
+    height: 80px;
+    padding: 11px 14px;
+    font-size: 14px;
+    border: 1px solid #e2d9c9;
+    border-radius: 6px;
+    background: #fff;
+    color: #2b2018;
+    font-family: inherit;
+    resize: vertical;
+    margin-bottom: 10px;
+  }
+  #btnPublish {
+    background: #8b1e1e;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 9px 20px;
+    cursor: pointer;
+    font-size: 14px;
+  }
+  #btnPublish:hover { background: #701515; }
+
+  /* 公告列表 */
+  .ann-item {
+    padding: 14px 0;
+    border-bottom: 1px solid #f1ebe0;
+  }
+  .ann-item:last-child { border-bottom: none; }
+  .ann-content { font-size: 15px; color: #3a3228; line-height: 1.8; white-space: pre-wrap; word-break: break-all; }
+  .ann-time { font-size: 12px; color: #a99c8a; margin-top: 6px; }
+  .ann-btns { margin-top: 8px; display: flex; gap: 8px; }
+  .ann-btns button {
+    background: none;
+    border: 1px solid #e3d7c4;
+    color: #8a6a5a;
+    border-radius: 5px;
+    padding: 3px 12px;
+    cursor: pointer;
+    font-size: 12px;
+  }
+  .ann-btns button:hover { background: #f7f1e8; }
+  .ann-btns .del { color: #b02a2a; border-color: #e3c4c4; }
+  .ann-empty { color: #aaa; font-size: 13px; padding: 16px 0; text-align: center; }
+
+  .toast {
+    position: fixed; top: 18px; left: 50%; transform: translateX(-50%);
+    background: #333; color: #fff; padding: 10px 22px; border-radius: 8px;
+    font-size: 14px; opacity: 0; pointer-events: none; transition: opacity .3s; z-index: 200;
+  }
+  .toast.show { opacity: 1; }
+
+  @media (max-width: 640px) {
+    body { padding: 10px; }
+    .card { padding: 16px 14px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>公告</h1>
+    <a href="app.html">← 返回工作台</a>
+  </header>
+
+  <div class="card" id="adminPanel" style="display:none;">
+    <h2>发布公告</h2>
+    <textarea id="annContent" placeholder="输入公告内容" maxlength="500"></textarea>
+    <button id="btnPublish">发布公告</button>
+  </div>
+
+  <div class="card">
+    <h2>公告列表</h2>
+    <div id="annList"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+function toast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(t._timer);
+  t._timer = setTimeout(function () { t.classList.remove("show"); }, 2000);
+}
+let isAdminMode = false;
+
+let editingId = null;
+
+function loadAnnouncements() {
+  fetch("/api/announcements")
+    .then(function (r) { return r.json(); })
+    .then(function (d) { renderAnnList(d.announcements || []); })
+    .catch(function () { document.getElementById("annList").innerHTML = '<div class="ann-empty">加载失败</div>'; });
+}
+
+function renderAnnList(list) {
+  const el = document.getElementById("annList");
+  el.innerHTML = "";
+  if (list.length === 0) { el.innerHTML = '<div class="ann-empty">暂无公告</div>'; return; }
+  list.forEach(function (a) {
+    const row = document.createElement("div");
+    row.className = "ann-item";
+    const content = document.createElement("div");
+    content.className = "ann-content";
+    content.textContent = a.content;
+    const time = document.createElement("div");
+    time.className = "ann-time";
+    time.textContent = "发布于 " + a.time;
+    row.appendChild(content);
+    row.appendChild(time);
+    if (isAdminMode) {
+      const btns = document.createElement("div");
+      btns.className = "ann-btns";
+      const editBtn = document.createElement("button");
+      editBtn.textContent = "修改";
+      editBtn.onclick = function () {
+        editingId = a.id;
+        document.getElementById("annContent").value = a.content;
+        document.getElementById("btnPublish").textContent = "保存修改";
+        document.getElementById("annContent").scrollIntoView({ behavior: "smooth" });
+      };
+      const delBtn = document.createElement("button");
+      delBtn.className = "del";
+      delBtn.textContent = "删除";
+      delBtn.onclick = function () {
+        if (!window.confirm("确认删除这条公告？")) return;
+        fetch("/api/announcements/" + a.id, { method: "DELETE" })
+          .then(function () { toast("已删除"); loadAnnouncements(); })
+          .catch(function () { toast("删除失败"); });
+      };
+      btns.appendChild(editBtn);
+      btns.appendChild(delBtn);
+      row.appendChild(btns);
+    }
+    el.appendChild(row);
+  });
+}
+
+document.getElementById("btnPublish").onclick = function () {
+  const content = document.getElementById("annContent").value.trim();
+  if (!content) { toast("公告内容不能为空"); return; }
+  const url = editingId ? ("/api/announcements/" + editingId) : "/api/announcements";
+  fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ content: content })
+  }).then(function (r) { return r.json(); }).then(function (d) {
+    if (d.success) {
+      toast(editingId ? "已修改" : "已发布");
+      editingId = null;
+      document.getElementById("annContent").value = "";
+      document.getElementById("btnPublish").textContent = "发布公告";
+      loadAnnouncements();
+    } else { toast(d.error || "失败"); }
+  }).catch(function () { toast("操作失败"); });
+};
+
+// 管理员（积分前6 / 系统管理员）显示发布区
+fetch("/api/me/status")
+  .then(function (r) { return r.json(); })
+  .then(function (d) {
+    if (d.success && (d.role === "admin" || d.role === "sysadmin")) {
+      isAdminMode = true;
+      document.getElementById("adminPanel").style.display = "";
+    }
+    loadAnnouncements();
+  })
+  .catch(function () { loadAnnouncements(); });
+</script>
+</body>
+</html>

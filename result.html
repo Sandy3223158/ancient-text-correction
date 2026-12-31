@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="config.js"></script>
+<script src="ui.js"></script>
+<title>成果详情 · 古籍文本智能纠错审核系统</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    background: #f4f1ea;
+    color: #2b2b2b;
+    padding: 20px;
+  }
+  .wrap { max-width: 800px; margin: 0 auto; }
+  header {
+    background: #8b1e1e;
+    color: #fff;
+    padding: 16px 22px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  header h1 { font-size: 20px; font-weight: 600; }
+  header a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.6);
+    padding: 5px 13px;
+    border-radius: 5px;
+  }
+  header a:hover { background: rgba(255,255,255,.18); }
+
+  .card {
+    background: #fff;
+    border: 1px solid #ddd6c8;
+    border-radius: 10px;
+    padding: 24px 26px;
+  }
+  .card h2 { font-size: 20px; color: #5a4632; margin-bottom: 12px; }
+  .meta { display: flex; gap: 18px; align-items: center; font-size: 14px; color: #6b5d4a; margin-bottom: 16px; flex-wrap: wrap; }
+  .meta a { color: #8b1e1e; text-decoration: none; }
+  .meta a:hover { text-decoration: underline; }
+  #rLikes { color: #c0392b; font-weight: 600; }
+  #rImage {
+    max-width: 100%;
+    max-height: 320px;
+    border: 1px solid #ddd6c8;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-bottom: 16px;
+    display: block;
+  }
+  #rContent {
+    font-size: 20px;
+    line-height: 2.2;
+    letter-spacing: 2px;
+    color: #2b2b2b;
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+
+  /* 放大查看 */
+  .lightbox {
+    position: fixed; inset: 0; z-index: 300;
+    background: rgba(0,0,0,.86);
+    display: none; align-items: center; justify-content: center; cursor: grab;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img {
+    max-width: 92vw; max-height: 92vh;
+    transform: translate(0px,0px) scale(1);
+    transform-origin: center center;
+    user-select: none; cursor: grab;
+  }
+  .lb-close {
+    position: absolute; top: 18px; right: 22px;
+    width: 42px; height: 42px; border-radius: 50%;
+    background: rgba(255,255,255,.15); color: #fff; font-size: 24px;
+    border: none; cursor: pointer; line-height: 1;
+  }
+  .lb-close:hover { background: rgba(255,255,255,.32); }
+  .lb-rotate {
+    position: absolute; top: 18px;
+    width: 42px; height: 42px; border-radius: 50%;
+    background: rgba(255,255,255,.15); color: #fff; font-size: 20px;
+    border: none; cursor: pointer; line-height: 1;
+  }
+  .lb-rotate:hover { background: rgba(255,255,255,.32); }
+  #lbRotateLeft { right: 74px; }
+  #lbRotateRight { right: 126px; }
+  .lb-hint {
+    position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%);
+    color: rgba(255,255,255,.72); font-size: 12px; pointer-events: none; white-space: nowrap;
+  }
+  .loading { color: #999; padding: 30px 0; text-align: center; }
+
+  /* 评论区 */
+  .comment-item { padding: 10px 0; border-bottom: 1px solid #f1ebe0; font-size: 14px; }
+  .comment-item:last-child { border-bottom: none; }
+  .comment-author { color: #8b1e1e; font-weight: 600; margin-right: 8px; }
+  .comment-content { color: #3a3228; word-break: break-all; }
+  .comment-time { color: #a99c8a; font-size: 12px; margin-left: 8px; }
+  .comment-empty { color: #aaa; font-size: 13px; padding: 12px 0; text-align: center; }
+  .comment-input-row { display: flex; gap: 10px; margin-top: 14px; }
+  .comment-input-row input { flex: 1; padding: 10px 14px; border: 1px solid #e2d9c9; border-radius: 6px; font-size: 14px; }
+  .comment-input-row button { background: #8b1e1e; color: #fff; border: none; border-radius: 6px; padding: 10px 22px; cursor: pointer; font-size: 14px; }
+  .comment-input-row button:hover { background: #701515; }
+
+  /* 逐字质疑/赞同 */
+  .rchar { cursor: pointer; border-radius: 3px; padding: 2px 0; }
+  .rchar:hover, .rchar:active { background: #f0e6d2; }
+  .vbadge { font-size: 9px; color: #b02a2a; vertical-align: super; margin-left: 1px; }
+  .vbtn { border: 1px solid #ccc; border-radius: 6px; padding: 10px 18px; cursor: pointer; font-size: 15px; background: #fff; }
+  .v-agree { background: #e8f5e8; color: #1e7a1e; }
+  .v-dispute { background: #f7e0e0; color: #b02a2a; }
+  .vbtn.active { outline: 2px solid #8b1e1e; }
+  /* 投票面板：固定底部弹出，移动端友好 */
+  #votePanelCard { position: fixed; inset: 0; z-index: 400; display: none; align-items: flex-end; justify-content: center; }
+  #votePanelCard.open { display: flex; }
+  .vp-mask { position: absolute; inset: 0; background: rgba(0,0,0,.42); }
+  .vp-box { position: relative; width: 100%; max-width: 640px; background: #fff; border-radius: 16px 16px 0 0; padding: 18px 20px 26px; box-shadow: 0 -6px 24px rgba(0,0,0,.18); }
+  .vp-head { display: flex; align-items: center; justify-content: space-between; }
+  .vp-close { border: none; background: #eee; border-radius: 50%; width: 34px; height: 34px; font-size: 20px; cursor: pointer; color: #666; }
+  @media (max-width: 640px) {
+    #rContent { font-size: 22px; line-height: 2.4; letter-spacing: 1px; }
+    .rchar { padding: 6px 2px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>成果详情</h1>
+  <a href="app.html">← 返回成果库</a>
+</header>
+
+<div class="card">
+  <div id="detailBody" class="loading">加载中…</div>
+</div>
+
+<div id="votePanelCard">
+  <div class="vp-mask" id="vpMask"></div>
+  <div class="vp-box">
+    <div class="vp-head">
+      <span id="vpChar" style="font-size:26px;font-weight:600;"></span>
+      <button class="vp-close" id="btnVoteClose">×</button>
+    </div>
+    <div id="vpInfo" style="color:#888;margin:6px 0 14px;"></div>
+    <div style="display:flex;gap:12px;">
+      <button id="btnVoteAgree" class="vbtn v-agree" style="flex:1;padding:14px 0;font-size:16px;">赞同</button>
+      <button id="btnVoteDispute" class="vbtn v-dispute" style="flex:1;padding:14px 0;font-size:16px;">质疑</button>
+    </div>
+  </div>
+</div>
+
+<div class="card" id="commentCard">
+  <h2>评论区</h2>
+  <div id="commentList"></div>
+  <div class="comment-input-row">
+    <input id="commentInput" type="text" placeholder="写下你的评论" maxlength="200">
+    <button id="commentSubmit">发表</button>
+  </div>
+</div>
+</div>
+
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" id="lbClose">×</button>
+  <button class="lb-rotate" id="lbRotateRight" title="右转90°">↻</button>
+  <button class="lb-rotate" id="lbRotateLeft" title="左转90°">↺</button>
+  <img id="lightboxImg" alt="图片">
+  <div class="lb-hint">滚轮缩放 · 拖拽移动 · ↺↻旋转 · 双击还原 · Esc 关闭</div>
+</div>
+
+<script>
+const rid = new URLSearchParams(location.search).get("id");
+const body = document.getElementById("detailBody");
+
+if (!rid) {
+  body.innerHTML = '<div class="loading">缺少成果 ID</div>';
+} else {
+  fetch("/api/results/" + rid)
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      if (!d.success) { body.innerHTML = '<div class="loading">' + (d.error || "加载失败") + '</div>'; return; }
+      const item = d.result;
+      body.innerHTML = "";
+      const h2 = document.createElement("h2");
+      h2.textContent = item.name;
+      body.appendChild(h2);
+
+      const meta = document.createElement("div");
+      meta.className = "meta";
+      const authorSpan = document.createElement("span");
+      authorSpan.textContent = "作者：";
+      const authorLink = document.createElement("a");
+      authorLink.textContent = item.author_name || (item.author_uid != null ? "是" + item.author_uid + "呀" : "");
+      authorLink.href = "profile.html?uid=" + encodeURIComponent(item.author_uid);
+      authorSpan.appendChild(authorLink);
+      const timeSpan = document.createElement("span");
+      timeSpan.textContent = "时间：" + (item.time || "");
+      const likeSpan = document.createElement("span");
+      likeSpan.id = "rLikes";
+      likeSpan.textContent = "♥ " + (item.likes || 0);
+      meta.appendChild(authorSpan);
+      meta.appendChild(timeSpan);
+      meta.appendChild(likeSpan);
+      const statusSpan = document.createElement("span");
+      statusSpan.className = "r-status " + (item.status === "已核对" ? "status-done" : "status-pending");
+      statusSpan.textContent = "状态：" + (item.status || "待核对");
+      meta.appendChild(statusSpan);
+      body.appendChild(meta);
+
+      if (item.image) {
+        const img = document.createElement("img");
+        img.id = "rImage";
+        img.src = item.image;
+        img.onclick = function () { openLightbox(item.image); };
+        body.appendChild(img);
+      }
+
+      const content = document.createElement("div");
+      content.id = "rContent";
+      body.appendChild(content);
+      curContent = item.content;
+      loadVotes();
+      loadComments();
+    })
+    .catch(function () { body.innerHTML = '<div class="loading">加载失败，请确认后端已启动</div>'; });
+}
+
+// ---- 逐字质疑/赞同 ----
+let curContent = "";
+let voteData = { votes: {}, my_votes: {} };
+let voteTarget = null;
+
+function loadVotes() {
+  fetch("/api/votes?result_id=" + rid + "&user=" + (localStorage.getItem("gj_current_user") || ""))
+    .then(function (r) { return r.json(); })
+    .then(function (d) { voteData = d; renderVotableContent(); })
+    .catch(function () { renderVotableContent(); });
+}
+function renderVotableContent() {
+  const el = document.getElementById("rContent");
+  if (!el) return;
+  el.innerHTML = "";
+  const text = curContent || "";
+  for (let i = 0; i < text.length; i++) {
+    const span = document.createElement("span");
+    span.className = "rchar";
+    span.textContent = text[i];
+    const v = (voteData.votes && voteData.votes[i]) || {};
+    if (v.dispute > 0 || v.agree > 0) {
+      const b = document.createElement("span");
+      b.className = "vbadge";
+      b.textContent = (v.dispute > 0 ? "疑" + v.dispute : "") + (v.agree > 0 ? "赞" + v.agree : "");
+      span.appendChild(b);
+    }
+    span.onclick = function () { openVotePanel(i); };
+    el.appendChild(span);
+  }
+}
+function openVotePanel(pos) {
+  voteTarget = pos;
+  const v = (voteData.votes && voteData.votes[pos]) || { agree: 0, dispute: 0 };
+  document.getElementById("vpChar").textContent = "「" + (curContent[pos] || "") + "」";
+  document.getElementById("vpInfo").textContent = "赞同 " + (v.agree || 0) + " · 质疑 " + (v.dispute || 0);
+  const my = (voteData.my_votes && voteData.my_votes[pos]) || "";
+  document.getElementById("btnVoteAgree").className = "vbtn v-agree" + (my === "agree" ? " active" : "");
+  document.getElementById("btnVoteDispute").className = "vbtn v-dispute" + (my === "dispute" ? " active" : "");
+  document.getElementById("votePanelCard").classList.add("open");
+}
+function closeVotePanel() {
+  document.getElementById("votePanelCard").classList.remove("open");
+}
+document.getElementById("btnVoteClose").onclick = closeVotePanel;
+document.getElementById("vpMask").onclick = closeVotePanel;
+function doVote(type) {
+  if (voteTarget == null) return;
+  if (!localStorage.getItem("gj_token")) { alert("请先登录后再赞同或质疑"); return; }
+  fetch("/api/votes", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ result_id: parseInt(rid, 10), char_pos: voteTarget, vote_type: type })
+  }).then(function (r) { return r.json(); }).then(function (d) {
+    if (d.success) { loadVotes(); closeVotePanel(); toast("已投票"); }
+    else toast(d.error || "投票失败");
+  }).catch(function () { toast("投票失败"); });
+}
+document.getElementById("btnVoteAgree").onclick = function () { doVote("agree"); };
+document.getElementById("btnVoteDispute").onclick = function () { doVote("dispute"); };
+
+// 图片放大
+let lbScale = 1, lbTx = 0, lbTy = 0, lbRot = 0;
+const lb = document.getElementById("lightbox");
+const lbImg = document.getElementById("lightboxImg");
+function applyLb() { lbImg.style.transform = "translate(" + lbTx + "px, " + lbTy + "px) rotate(" + lbRot + "deg) scale(" + lbScale + ")"; }
+function openLightbox(src) {
+  lbImg.src = src;
+  lbScale = 1; lbTx = 0; lbTy = 0; lbRot = 0;
+  applyLb();
+  lb.classList.add("open");
+}
+function closeLightbox() { lb.classList.remove("open"); }
+lb.addEventListener("wheel", function (e) {
+  e.preventDefault();
+  const rect = lbImg.getBoundingClientRect();
+  const cx = e.clientX - (rect.left + rect.width / 2);
+  const cy = e.clientY - (rect.top + rect.height / 2);
+  const factor = e.deltaY < 0 ? 1.15 : 1 / 1.15;
+  const ns = Math.min(Math.max(lbScale * factor, 1), 8);
+  const k = ns / lbScale;
+  lbTx = cx - (cx - lbTx) * k;
+  lbTy = cy - (cy - lbTy) * k;
+  lbScale = ns;
+  applyLb();
+}, { passive: false });
+let dragging = false, sx = 0, sy = 0, ox = 0, oy = 0;
+lb.addEventListener("mousedown", function (e) { dragging = true; sx = e.clientX; sy = e.clientY; ox = lbTx; oy = lbTy; });
+window.addEventListener("mousemove", function (e) { if (dragging) { lbTx = ox + (e.clientX - sx); lbTy = oy + (e.clientY - sy); applyLb(); } });
+window.addEventListener("mouseup", function () { dragging = false; });
+lbImg.addEventListener("dblclick", function () { lbScale = 1; lbTx = 0; lbTy = 0; lbRot = 0; applyLb(); });
+document.getElementById("lbRotateLeft").onclick = function () { lbRot -= 90; applyLb(); };
+document.getElementById("lbRotateRight").onclick = function () { lbRot += 90; applyLb(); };
+document.getElementById("lbClose").onclick = closeLightbox;
+lb.addEventListener("click", function (e) { if (e.target === lb) closeLightbox(); });
+window.addEventListener("keydown", function (e) { if (e.key === "Escape") closeLightbox(); });
+
+// ---- 评论区 ----
+function now() { return new Date().toLocaleString("zh-CN", { hour12: false }); }
+function currentUser() { return localStorage.getItem("gj_current_user") || ""; }
+
+function loadComments() {
+  fetch("/api/comments?result_id=" + rid)
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      const list = document.getElementById("commentList");
+      list.innerHTML = "";
+      const comments = d.comments || [];
+      if (comments.length === 0) {
+        list.innerHTML = '<div class="comment-empty">暂无评论，快来抢沙发</div>';
+        return;
+      }
+      comments.forEach(function (c) {
+        const row = document.createElement("div");
+        row.className = "comment-item";
+        const author = document.createElement("span");
+        author.className = "comment-author";
+        author.textContent = c.author_name || (c.author_uid != null ? "是" + c.author_uid + "呀" : "游客");
+        const content = document.createElement("span");
+        content.className = "comment-content";
+        content.textContent = c.content;
+        const time = document.createElement("span");
+        time.className = "comment-time";
+        time.textContent = c.time || "";
+        row.appendChild(author);
+        row.appendChild(content);
+        row.appendChild(time);
+        list.appendChild(row);
+      });
+    })
+    .catch(function () {});
+}
+
+document.getElementById("commentSubmit").onclick = function () {
+  const input = document.getElementById("commentInput");
+  const content = input.value.trim();
+  if (!content) { alert("评论内容不能为空"); return; }
+  if (!currentUser()) { alert("请先登录"); return; }
+  fetch("/api/comments", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ result_id: rid, user: currentUser(), content: content, time: now() })
+  }).then(function (r) { return r.json(); }).then(function () {
+    input.value = "";
+    loadComments();
+    // 成就：发表一条评论
+    grantAchievement("comment");
+    alert("评论成功");
+  }).catch(function () { alert("评论失败"); });
+};
+</script>
+</body>
+</html>

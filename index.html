@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="config.js"></script>
+<script src="ui.js"></script>
+<title>古籍文本智能纠错审核系统</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    background: linear-gradient(160deg, #2a1212 0%, #8b1e1e 60%, #4a2f1d 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+    overflow: hidden;
+    position: relative;
+  }
+  /* 背景装饰：一个大号淡化的古字 */
+  .bg-char {
+    position: absolute;
+    font-family: "STSong", "SimSun", serif;
+    font-size: 42vw;
+    color: rgba(255,255,255,.045);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-52%);
+    pointer-events: none;
+    user-select: none;
+  }
+  .welcome-inner { position: relative; z-index: 1; padding: 30px; }
+  .brand-mark {
+    font-family: "STSong", "SimSun", serif;
+    font-size: 14px;
+    letter-spacing: 8px;
+    opacity: .7;
+    border: 1px solid rgba(255,255,255,.35);
+    display: inline-block;
+    padding: 7px 20px 7px 26px;
+    border-radius: 2px;
+    margin-bottom: 36px;
+  }
+  .welcome-title {
+    font-family: "STSong", "SimSun", serif;
+    font-size: 46px;
+    font-weight: 600;
+    letter-spacing: 8px;
+    line-height: 1.5;
+  }
+  .welcome-sub {
+    margin-top: 20px;
+    font-size: 15px;
+    letter-spacing: 2px;
+    opacity: .8;
+  }
+  #btnWelcome {
+    margin-top: 50px;
+    font-size: 17px;
+    padding: 15px 56px;
+    border: 1.5px solid rgba(255,255,255,.9);
+    border-radius: 2px;
+    background: rgba(255,255,255,.06);
+    color: #fff;
+    cursor: pointer;
+    letter-spacing: 8px;
+    transition: all .25s;
+  }
+  #btnWelcome:hover { background: #fff; color: #8b1e1e; }
+  .welcome-foot {
+    position: absolute;
+    bottom: 28px;
+    left: 0;
+    right: 0;
+    font-size: 12px;
+    letter-spacing: 2px;
+    opacity: .45;
+  }
+</style>
+</head>
+<body>
+  <div class="bg-char">典</div>
+  <div class="welcome-inner">
+    <div class="brand-mark">移 动 信 息 化 课 题</div>
+    <div class="welcome-title">古籍文本智能纠错<br>审核系统</div>
+    <div class="welcome-sub">智能识别古籍中的错字 · 逐条审核修正 · 全程记录可追溯</div>
+    <button id="btnWelcome" onclick="location.href='login.html'">欢 迎 进 入</button>
+  </div>
+  <div class="welcome-foot">Vibe Coding 课程设计 · 小组项目 · <a href="announcements.html" style="color:inherit;">公告</a></div>
+</body>
+</html>

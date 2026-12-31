@@ -1,0 +1,794 @@
+{
+ "entries": [
+  {
+   "correct": "白",
+   "wrong": "百",
+   "alt": "日、自、目、旦、曰"
+  },
+  {
+   "correct": "八",
+   "wrong": "人",
+   "alt": "入、儿"
+  },
+  {
+   "correct": "干",
+   "wrong": "千",
+   "alt": "十、于、土、士"
+  },
+  {
+   "correct": "大",
+   "wrong": "太",
+   "alt": "天、丈、犬、夭"
+  },
+  {
+   "correct": "人",
+   "wrong": "入",
+   "alt": "八、个、儿、亼"
+  },
+  {
+   "correct": "目",
+   "wrong": "日",
+   "alt": "自、白、且、貝、曰"
+  },
+  {
+   "correct": "日",
+   "wrong": "曰",
+   "alt": "百、自、白、田、目、由"
+  },
+  {
+   "correct": "木",
+   "wrong": "本",
+   "alt": "未、米、朱、术、末、禾"
+  },
+  {
+   "correct": "足",
+   "wrong": "是",
+   "alt": "止、走、夂、疋"
+  },
+  {
+   "correct": "主",
+   "wrong": "王",
+   "alt": "玉、土、壬、玊"
+  },
+  {
+   "correct": "玉",
+   "wrong": "王",
+   "alt": "主、壬、玊、𤣪、𥝍"
+  },
+  {
+   "correct": "天",
+   "wrong": "兲",
+   "alt": "大、夫、夭、靔、靝、䒶"
+  },
+  {
+   "correct": "地",
+   "wrong": "坔",
+   "alt": "也、土、埅、埊、墬、嶳"
+  },
+  {
+   "correct": "雨",
+   "wrong": "两",
+   "alt": "需、両、雫、㲾、𠕒、𠕘"
+  },
+  {
+   "correct": "小",
+   "wrong": "少",
+   "alt": "水、尔、尐、氺"
+  },
+  {
+   "correct": "言",
+   "wrong": "音",
+   "alt": "意、章、竟"
+  },
+  {
+   "correct": "学",
+   "wrong": "字",
+   "alt": "学、教、孝、觉、孛、斅"
+  },
+  {
+   "correct": "舌",
+   "wrong": "古",
+   "alt": "吉、告、占、舍"
+  },
+  {
+   "correct": "手",
+   "wrong": "毛",
+   "alt": "才、乎、予、扌"
+  },
+  {
+   "correct": "土",
+   "wrong": "士",
+   "alt": "上、王、玉、干"
+  },
+  {
+   "correct": "未",
+   "wrong": "末",
+   "alt": "本、木、米、禾、耒"
+  },
+  {
+   "correct": "秋",
+   "wrong": "秌",
+   "alt": "火、禾、穐、龝、𤇫、𥝚"
+  },
+  {
+   "correct": "光",
+   "wrong": "灮",
+   "alt": "儿、炗、炚、炛、烡、㫕"
+  },
+  {
+   "correct": "书",
+   "wrong": "晝、契、姑",
+   "alt": "书、畫、尽、盡、聿、昼、夬"
+  },
+  {
+   "correct": "己",
+   "wrong": "已",
+   "alt": "巴、乙、弓、巳"
+  },
+  {
+   "correct": "田",
+   "wrong": "由",
+   "alt": "电、甲、申、亩"
+  },
+  {
+   "correct": "取",
+   "wrong": "耳",
+   "alt": "职、耶、耿、耷"
+  },
+  {
+   "correct": "孝",
+   "wrong": "教",
+   "alt": "字、老、考、學"
+  },
+  {
+   "correct": "禾",
+   "wrong": "木",
+   "alt": "本、未、米、末、耒"
+  },
+  {
+   "correct": "羊",
+   "wrong": "芋",
+   "alt": "半、丰、牟、羋"
+  },
+  {
+   "correct": "史",
+   "wrong": "吏",
+   "alt": "事、支、更、丈"
+  },
+  {
+   "correct": "门",
+   "wrong": "問",
+   "alt": "间、闻、问、闩、关、間、聞、閂、関"
+  },
+  {
+   "correct": "儿",
+   "wrong": "几",
+   "alt": "九、八、人"
+  },
+  {
+   "correct": "青",
+   "wrong": "争",
+   "alt": "清、静、靑、靘"
+  },
+  {
+   "correct": "广",
+   "wrong": "厂",
+   "alt": "广、病、庁、廬、疒"
+  },
+  {
+   "correct": "见",
+   "wrong": "貝",
+   "alt": "见、员、贝、负、页、頁"
+  },
+  {
+   "correct": "页",
+   "wrong": "見",
+   "alt": "百、自、首、貝"
+  },
+  {
+   "correct": "画",
+   "wrong": "晝",
+   "alt": "書、书、畵、画"
+  },
+  {
+   "correct": "巴",
+   "wrong": "巳",
+   "alt": "色、已、己、邑"
+  },
+  {
+   "correct": "刀",
+   "wrong": "刁",
+   "alt": "力、刃、刂、匕"
+  },
+  {
+   "correct": "臣",
+   "wrong": "巨",
+   "alt": "匚、叵、矩、鉅、㠪、𠫕"
+  },
+  {
+   "correct": "巳",
+   "wrong": "己",
+   "alt": "已、巴、弓"
+  },
+  {
+   "correct": "冬",
+   "wrong": "昸",
+   "alt": "冷、氷、㫡、𠔙、𠘀、𠘗"
+  },
+  {
+   "correct": "间",
+   "wrong": "問",
+   "alt": "門、闲、间、聞"
+  },
+  {
+   "correct": "母",
+   "wrong": "毋",
+   "alt": "毒、每"
+  },
+  {
+   "correct": "兔",
+   "wrong": "免",
+   "alt": "勉"
+  },
+  {
+   "correct": "荒",
+   "wrong": "巟",
+   "alt": "川、草、㠩、𠃤、𠯚、𥞙"
+  },
+  {
+   "correct": "珪",
+   "wrong": "圭",
+   "alt": "王、佳、桂"
+  },
+  {
+   "correct": "闻",
+   "wrong": "問、鸡",
+   "alt": "門、間、闲、闻、门、问"
+  },
+  {
+   "correct": "戌",
+   "wrong": "戍",
+   "alt": "成、戒、咸、戎、戊"
+  },
+  {
+   "correct": "传",
+   "wrong": "殿、就、傳",
+   "alt": "傅、传"
+  },
+  {
+   "correct": "氏",
+   "wrong": "了、汉、杨、民",
+   "alt": "氐、民"
+  },
+  {
+   "correct": "基",
+   "wrong": "甚",
+   "alt": "基、箕"
+  },
+  {
+   "correct": "汉",
+   "wrong": "漠",
+   "alt": "汉、嘆、滩"
+  },
+  {
+   "correct": "篇",
+   "wrong": "高、扁",
+   "alt": "篇、编、匾"
+  },
+  {
+   "correct": "曰",
+   "wrong": "日、口",
+   "alt": "白、甘"
+  },
+  {
+   "correct": "后",
+   "wrong": "俊",
+   "alt": "返、復"
+  },
+  {
+   "correct": "廷",
+   "wrong": "建",
+   "alt": "延、庭"
+  },
+  {
+   "correct": "陛",
+   "wrong": "陆",
+   "alt": "隆、隧"
+  },
+  {
+   "correct": "贞",
+   "wrong": "真",
+   "alt": "眞、贞"
+  },
+  {
+   "correct": "征",
+   "wrong": "微",
+   "alt": "徽、徹"
+  },
+  {
+   "correct": "县",
+   "wrong": "乐",
+   "alt": "县、懸"
+  },
+  {
+   "correct": "乐",
+   "wrong": "业、集、巢",
+   "alt": "楽、粟、業、棄、果"
+  },
+  {
+   "correct": "卷",
+   "wrong": "爆、春、参、养、农、衰、恭、巷、元、辉、泉、湖、叁",
+   "alt": "卷、曝、舂、泰、叁、叄、券、拳、農、哀、共、港、沅、煇、原、瑚"
+  },
+  {
+   "correct": "末",
+   "wrong": "未",
+   "alt": "朱、抹"
+  },
+  {
+   "correct": "琼",
+   "wrong": "现",
+   "alt": "琼、璚"
+  },
+  {
+   "correct": "杰",
+   "wrong": "侠、保",
+   "alt": "杰、桀"
+  },
+  {
+   "correct": "杀",
+   "wrong": "教",
+   "alt": "杀、殼"
+  },
+  {
+   "correct": "图",
+   "wrong": "鼠",
+   "alt": "图、圃"
+  },
+  {
+   "correct": "戏",
+   "wrong": "麟",
+   "alt": "戏、麐"
+  },
+  {
+   "correct": "种",
+   "wrong": "種",
+   "alt": "种、重"
+  },
+  {
+   "correct": "绝",
+   "wrong": "艳",
+   "alt": "绝、綊、色"
+  },
+  {
+   "correct": "贡",
+   "wrong": "貢",
+   "alt": "贡、赣"
+  },
+  {
+   "correct": "抚",
+   "wrong": "携、燕",
+   "alt": "擕、拊、燕"
+  },
+  {
+   "correct": "滕",
+   "wrong": "腾",
+   "alt": "謄、勝"
+  },
+  {
+   "correct": "复",
+   "wrong": "馥",
+   "alt": "覆、腹"
+  },
+  {
+   "correct": "府",
+   "wrong": "宫",
+   "alt": "府、俯"
+  },
+  {
+   "correct": "治",
+   "wrong": "祠",
+   "alt": "治、冶"
+  },
+  {
+   "correct": "坛",
+   "wrong": "書、坊",
+   "alt": "坛、檀、防"
+  },
+  {
+   "correct": "院",
+   "wrong": "屋",
+   "alt": "院、隈"
+  },
+  {
+   "correct": "属",
+   "wrong": "巷、盾",
+   "alt": "属、層、廓"
+  },
+  {
+   "correct": "辖",
+   "wrong": "烤",
+   "alt": "辖、鎋"
+  },
+  {
+   "correct": "封",
+   "wrong": "至",
+   "alt": "到、致"
+  },
+  {
+   "correct": "详",
+   "wrong": "祥、群",
+   "alt": "洋、翔"
+  },
+  {
+   "correct": "韵",
+   "wrong": "靓、认、飘、关",
+   "alt": "韵、靓、均、漂、瓢、网、岡"
+  },
+  {
+   "correct": "说",
+   "wrong": "就、證",
+   "alt": "兑、悦、证、税"
+  },
+  {
+   "correct": "侗",
+   "wrong": "伺",
+   "alt": "同、銅"
+  },
+  {
+   "correct": "梓",
+   "wrong": "柱",
+   "alt": "梓、杼"
+  },
+  {
+   "correct": "暵",
+   "wrong": "膜",
+   "alt": "難、嘆"
+  },
+  {
+   "correct": "逾",
+   "wrong": "瑜",
+   "alt": "逾、渝"
+  },
+  {
+   "correct": "颜",
+   "wrong": "顺",
+   "alt": "願、颖"
+  },
+  {
+   "correct": "尔",
+   "wrong": "雅",
+   "alt": "弥、璽"
+  },
+  {
+   "correct": "晦",
+   "wrong": "嗨",
+   "alt": "悔、诲"
+  },
+  {
+   "correct": "圆",
+   "wrong": "圜",
+   "alt": "圆、园"
+  },
+  {
+   "correct": "国",
+   "wrong": "圜",
+   "alt": "国、圀"
+  },
+  {
+   "correct": "丛",
+   "wrong": "莘",
+   "alt": "丛、菶"
+  },
+  {
+   "correct": "玺",
+   "wrong": "珑",
+   "alt": "玺、蘢"
+  },
+  {
+   "correct": "有",
+   "wrong": "融",
+   "alt": "有、冇"
+  },
+  {
+   "correct": "本",
+   "wrong": "木",
+   "alt": "本、夲"
+  },
+  {
+   "correct": "戚",
+   "wrong": "爸、鸡",
+   "alt": "威、戚"
+  },
+  {
+   "correct": "台",
+   "wrong": "紫",
+   "alt": "台、紫"
+  },
+  {
+   "correct": "话",
+   "wrong": "括",
+   "alt": "话、栝"
+  },
+  {
+   "correct": "版",
+   "wrong": "毫",
+   "alt": "版、舨"
+  },
+  {
+   "correct": "录",
+   "wrong": "缘",
+   "alt": "綠、箓"
+  },
+  {
+   "correct": "祖",
+   "wrong": "滙",
+   "alt": "沮、袒"
+  },
+  {
+   "correct": "膺",
+   "wrong": "膏",
+   "alt": "育、肓"
+  },
+  {
+   "correct": "神",
+   "wrong": "谢",
+   "alt": "紳、伸"
+  },
+  {
+   "correct": "燔",
+   "wrong": "蟠",
+   "alt": "蕃、繁"
+  },
+  {
+   "correct": "道",
+   "wrong": "之",
+   "alt": "辶、乏"
+  },
+  {
+   "correct": "情",
+   "wrong": "之",
+   "alt": "忄、青"
+  },
+  {
+   "correct": "十",
+   "wrong": "于",
+   "alt": "千、才"
+  },
+  {
+   "correct": "会",
+   "wrong": "碗",
+   "alt": "会、脍"
+  },
+  {
+   "correct": "纂",
+   "wrong": "莓",
+   "alt": "慕、篡"
+  },
+  {
+   "correct": "义",
+   "wrong": "最、羲、翼",
+   "alt": "羲、仪、异、冀"
+  },
+  {
+   "correct": "宋",
+   "wrong": "家",
+   "alt": "宗、寀"
+  },
+  {
+   "correct": "诸",
+   "wrong": "酱",
+   "alt": "储、语"
+  },
+  {
+   "correct": "撰",
+   "wrong": "城",
+   "alt": "织、炽"
+  },
+  {
+   "correct": "廉",
+   "wrong": "庭",
+   "alt": "庸、席"
+  },
+  {
+   "correct": "墓",
+   "wrong": "幕",
+   "alt": "慕、暮"
+  },
+  {
+   "correct": "誉",
+   "wrong": "腾",
+   "alt": "誉、舉"
+  },
+  {
+   "correct": "素",
+   "wrong": "黑",
+   "alt": "素、糸"
+  },
+  {
+   "correct": "愈",
+   "wrong": "他",
+   "alt": "愈、瑜"
+  },
+  {
+   "correct": "字",
+   "wrong": "学、宇",
+   "alt": "宇、守"
+  },
+  {
+   "correct": "经",
+   "wrong": "翘、径",
+   "alt": "经、纪、迳"
+  },
+  {
+   "correct": "并",
+   "wrong": "业",
+   "alt": "亚、竝"
+  },
+  {
+   "correct": "库",
+   "wrong": "康、四、座、車",
+   "alt": "库、廓、虚、阵"
+  },
+  {
+   "correct": "旦",
+   "wrong": "敦",
+   "alt": "且、亘"
+  },
+  {
+   "correct": "证",
+   "wrong": "蓉",
+   "alt": "证、箴"
+  },
+  {
+   "correct": "官",
+   "wrong": "群、宫",
+   "alt": "宫、管、营"
+  },
+  {
+   "correct": "荟",
+   "wrong": "誉",
+   "alt": "荟、譽"
+  },
+  {
+   "correct": "铉",
+   "wrong": "毓",
+   "alt": "玄、舷"
+  },
+  {
+   "correct": "篆",
+   "wrong": "蒙",
+   "alt": "彖、椽"
+  },
+  {
+   "correct": "隶",
+   "wrong": "球、辣",
+   "alt": "隶、逮、束、刺"
+  },
+  {
+   "correct": "失",
+   "wrong": "夫",
+   "alt": "矢、朱"
+  },
+  {
+   "correct": "异",
+   "wrong": "兴",
+   "alt": "异、共"
+  },
+  {
+   "correct": "钦",
+   "wrong": "岔",
+   "alt": "软、岑"
+  },
+  {
+   "correct": "颠",
+   "wrong": "题",
+   "alt": "颠、頂"
+  },
+  {
+   "correct": "锴",
+   "wrong": "鳍",
+   "alt": "揩、楷"
+  },
+  {
+   "correct": "龟",
+   "wrong": "龞",
+   "alt": "鳖、龠、亀"
+  },
+  {
+   "correct": "龠",
+   "wrong": "龢",
+   "alt": "龡、龣、龤"
+  },
+  {
+   "correct": "黽",
+   "wrong": "蠅",
+   "alt": "蝇、黿、鼉"
+  },
+  {
+   "correct": "黍",
+   "wrong": "黎",
+   "alt": "黏、黐、黍"
+  },
+  {
+   "correct": "麻",
+   "wrong": "靡",
+   "alt": "魔、磨、麾"
+  },
+  {
+   "correct": "鹿",
+   "wrong": "麋",
+   "alt": "麂、麈、麒"
+  },
+  {
+   "correct": "鸟",
+   "wrong": "烏",
+   "alt": "焉、馬、鳧"
+  },
+  {
+   "correct": "鱼",
+   "wrong": "魯",
+   "alt": "漁、鱻、鯉"
+  },
+  {
+   "correct": "虫",
+   "wrong": "蟲",
+   "alt": "虺、蚘、蝕"
+  },
+  {
+   "correct": "风",
+   "wrong": "鳳",
+   "alt": "夙、飌、飍"
+  },
+  {
+   "correct": "马",
+   "wrong": "馮",
+   "alt": "馭、駒、騁"
+  },
+  {
+   "correct": "龙",
+   "wrong": "龔",
+   "alt": "襲、壟、龕"
+  },
+  {
+   "correct": "鼎",
+   "wrong": "鼐",
+   "alt": "則、貞、鼒"
+  },
+  {
+   "correct": "鼓",
+   "wrong": "彭",
+   "alt": "嘉、喜、壴"
+  },
+  {
+   "correct": "鼠",
+   "wrong": "鼡",
+   "alt": "黍、黽、黎"
+  },
+  {
+   "correct": "鼻",
+   "wrong": "齇",
+   "alt": "息、臭、咱"
+  },
+  {
+   "correct": "齐",
+   "wrong": "齋",
+   "alt": "剂、济、齋"
+  },
+  {
+   "correct": "齿",
+   "wrong": "齧",
+   "alt": "噬、囓、鋸"
+  },
+  {
+   "correct": "龠",
+   "wrong": "龡",
+   "alt": "龣、龤、龥"
+  },
+  {
+   "correct": "龟",
+   "wrong": "龞",
+   "alt": "鳖、龠、亀"
+  }
+ ]
+}

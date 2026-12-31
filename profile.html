@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="config.js"></script>
+<script src="ui.js"></script>
+<title>个人中心 · 古籍文本智能纠错审核系统</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    background: #f4f1ea;
+    color: #2b2b2b;
+    padding: 20px;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; }
+
+  header {
+    background: #8b1e1e;
+    color: #fff;
+    padding: 16px 22px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  header h1 { font-size: 20px; font-weight: 600; }
+  header .nav a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+    margin-left: 16px;
+    border: 1px solid rgba(255,255,255,.6);
+    padding: 5px 13px;
+    border-radius: 5px;
+  }
+  header .nav a:hover { background: rgba(255,255,255,.18); }
+
+  .card {
+    background: #fff;
+    border: 1px solid #ddd6c8;
+    border-radius: 10px;
+    padding: 22px 24px;
+    margin-bottom: 16px;
+  }
+  .card h2 {
+    font-size: 15px;
+    color: #5a4632;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee6d8;
+  }
+
+  /* 头像区 */
+  .avatar-row { display: flex; align-items: center; gap: 20px; margin-bottom: 20px; }
+  #avatarBig {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    background: #e8e0d2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 34px;
+    color: #8b1e1e;
+    overflow: hidden;
+    flex: 0 0 auto;
+    border: 2px solid #eee6d8;
+  }
+  #avatarBig img { width: 100%; height: 100%; object-fit: cover; }
+  .avatar-actions { font-size: 13px; color: #999; }
+  .avatar-actions button {
+    background: #e8e2d5;
+    color: #4a3f30;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 16px;
+    cursor: pointer;
+    font-size: 13px;
+    margin-top: 8px;
+  }
+  .avatar-actions button:hover { opacity: .85; }
+
+  /* 表单 */
+  .field { margin-bottom: 16px; }
+  .field label { display: block; font-size: 13px; color: #6b5d4a; margin-bottom: 7px; }
+  .field input, .field textarea {
+    width: 100%;
+    padding: 11px 14px;
+    font-size: 14px;
+    border: 1px solid #e2d9c9;
+    border-radius: 6px;
+    background: #fff;
+    color: #2b2018;
+    font-family: inherit;
+  }
+  .field textarea { height: 72px; resize: vertical; }
+  .field input:focus, .field textarea:focus {
+    outline: none;
+    border-color: #8b1e1e;
+    box-shadow: 0 0 0 3px rgba(139,30,30,.12);
+  }
+  .field .hint { display: block; font-size: 11px; color: #b0a590; margin-top: 5px; }
+  .phone-readonly {
+    font-size: 15px;
+    color: #5a4632;
+    letter-spacing: 1px;
+  }
+  .xp-bar-wrap { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+  .xp-bar { flex: 1; height: 10px; background: #eee6d8; border-radius: 5px; overflow: hidden; }
+  .xp-bar-fill { height: 100%; width: 0; background: #8b1e1e; border-radius: 5px; transition: width .3s; }
+  .xp-text { font-size: 12px; color: #6b5d4a; white-space: nowrap; }
+
+  .btn-save {
+    background: #8b1e1e;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 11px 28px;
+    font-size: 14px;
+    cursor: pointer;
+    letter-spacing: 4px;
+  }
+  .btn-save:hover { background: #701515; }
+
+  /* 浏览历史 */
+  .hist-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 4px;
+    border-bottom: 1px solid #f1ebe0;
+    font-size: 14px;
+  }
+  .hist-row:last-child { border-bottom: none; }
+  .hist-title { flex: 1; color: #3a3228; }
+  .hist-time { color: #a99c8a; font-size: 12px; white-space: nowrap; }
+  .hist-del {
+    background: none;
+    border: 1px solid #e3d7c4;
+    color: #b02a2a;
+    border-radius: 5px;
+    padding: 3px 10px;
+    cursor: pointer;
+    font-size: 12px;
+  }
+  .hist-del:hover { background: #f7e0e0; }
+  .hist-empty { color: #aaa; font-size: 13px; padding: 16px 0; text-align: center; }
+  .hist-foot {
+    margin-top: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .hist-foot .hint { font-size: 11px; color: #b0a590; }
+  .btn-clear {
+    background: none;
+    border: 1px solid #e3d7c4;
+    color: #8a6a5a;
+    border-radius: 5px;
+    padding: 5px 14px;
+    cursor: pointer;
+    font-size: 12px;
+  }
+  .btn-clear:hover { background: #f7f1e8; }
+
+  .toast {
+    position: fixed;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #333;
+    color: #fff;
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-size: 14px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .3s;
+    z-index: 200;
+  }
+  .toast.show { opacity: 1; }
+
+
+
+  /* ===== 手机适配 ===== */
+  @media (max-width: 640px) {
+    body { padding: 10px; }
+    header { flex-wrap: wrap; gap: 10px; padding: 14px 16px; }
+    header h1 { font-size: 18px; }
+    header .nav { display: flex; flex-wrap: wrap; gap: 8px; }
+    header .nav a { margin-left: 0; padding: 5px 10px; }
+    .card { padding: 16px 14px; }
+    .avatar-row { flex-direction: column; align-items: flex-start; gap: 12px; }
+    #avatarBig { width: 72px; height: 72px; font-size: 28px; }
+    .emp-auth { flex-wrap: wrap; gap: 10px; }
+    .hist-foot { flex-direction: column; gap: 8px; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>个人中心</h1>
+  <div class="nav">
+    <a href="app.html">返回工作台</a>
+    <a href="settings.html" title="设置" style="font-size:18px;line-height:1;">⚙</a>
+    <a href="#" id="btnLogout">退出登录</a>
+  </div>
+</header>
+
+<!-- 账号资料 -->
+<div class="card">
+  <h2>账号资料</h2>
+  <div class="avatar-row">
+    <div id="avatarBig"></div>
+    <div class="avatar-actions">
+      <div>设置头像（点击下方按钮上传图片）</div>
+      <button id="btnUpload">上传头像</button>
+      <input type="file" id="avatarInput" accept="image/*" style="display:none;">
+    </div>
+  </div>
+
+  <div class="field">
+    <label>手机号（账号，不可修改）</label>
+    <div class="phone-readonly" id="profilePhone"></div>
+  </div>
+  <div class="field">
+    <label>UID</label>
+    <div class="phone-readonly" id="profileUid"></div>
+  </div>
+  <div class="field">
+    <label>等级与积分</label>
+    <div id="levelBadge" style="font-size:16px;">Lv.1</div>
+    <div class="xp-bar-wrap">
+      <div class="xp-bar"><div class="xp-bar-fill" id="xpBarFill"></div></div>
+      <span class="xp-text" id="xpText">0/10</span>
+    </div>
+  </div>
+  <div class="field">
+    <label>昵称</label>
+    <input id="nickInput" type="text" placeholder="设置后工作台将显示昵称" maxlength="20">
+    <span class="hint">未设置昵称时，工作台显示手机号</span>
+  </div>
+  <div class="field">
+    <label>个人签名</label>
+    <textarea id="sigInput" placeholder="写一句属于你的话…" maxlength="80"></textarea>
+  </div>
+  <button class="btn-save" id="btnSave">保 存</button>
+</div>
+
+<!-- 我的劝告 / 警告 -->
+<div class="card" id="warnCard">
+  <h2>我的劝告 / 警告</h2>
+  <div id="warnList"></div>
+</div>
+
+<!-- 浏览历史 -->
+<div class="card" id="historyCard">
+  <h2>浏览历史</h2>
+  <div id="historyList"></div>
+  <div class="hist-foot">
+    <span class="hint">小字提示：浏览记录最多保存一个月（30 天），超期自动清除</span>
+    <button class="btn-clear" id="btnClear">清空全部</button>
+  </div>
+</div>
+
+
+</div>
+<div class="toast" id="toast"></div>
+
+
+
+<script>
+const ACCOUNTS_KEY = "gj_accounts";
+const CURRENT_USER_KEY = "gj_current_user";
+const HISTORY_KEY = "gj_history";
+
+const phone = localStorage.getItem(CURRENT_USER_KEY);
+if (!phone || !localStorage.getItem("gj_token")) { location.replace("login.html"); }
+
+// 支持查看他人个人中心（?uid=UID，兼容旧 ?user=手机号）
+const urlParams = new URLSearchParams(location.search);
+const viewUid = urlParams.get("uid") || "";
+const viewUser = urlParams.get("user") || "";
+const readOnly = !!viewUid || (!!viewUser && viewUser !== phone);
+
+function syncAccount(acc) {
+  fetch("/api/accounts", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ nickname: acc.nickname || "", signature: acc.signature || "", avatar: acc.avatar || "" })
+  }).catch(function () {});
+}
+
+function loadAccounts() { try { return JSON.parse(localStorage.getItem(ACCOUNTS_KEY)) || {}; } catch (e) { return {}; } }
+function saveAccounts(a) { localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(a)); }
+function loadHistory() { try { return JSON.parse(localStorage.getItem(HISTORY_KEY)) || {}; } catch (e) { return {}; } }
+function saveHistory(h) { localStorage.setItem(HISTORY_KEY, JSON.stringify(h)); }
+function fmtTime(ts) { return new Date(ts).toLocaleString("zh-CN", { hour12: false }); }
+function pruneHistory(list) {
+  const cutoff = Date.now() - 30 * 24 * 60 * 60 * 1000;
+  return list.filter(e => e.ts >= cutoff);
+}
+function getAcc() { return loadAccounts()[phone] || {}; }
+
+function toast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove("show"), 2000);
+}
+
+function renderAvatar() {
+  const acc = getAcc();
+  const box = document.getElementById("avatarBig");
+  box.innerHTML = "";
+  if (acc.avatar) {
+    const img = document.createElement("img");
+    img.src = acc.avatar;
+    box.appendChild(img);
+  } else {
+    box.textContent = avatarTextFor(acc, phone);
+  }
+}
+
+function renderProfile() {
+  const acc = getAcc();
+  document.getElementById("profilePhone").textContent = phone;
+  document.getElementById("profileUid").textContent = (acc.uid != null && acc.uid !== "") ? acc.uid : "未分配";
+  document.getElementById("nickInput").value = acc.nickname || "";
+  document.getElementById("sigInput").value = acc.signature || "";
+  renderAvatar();
+  renderHistory();
+  renderXp();
+  renderWarnings();
+}
+
+function renderLevelInfo(acc) {
+  const level = acc.level || 1;
+  const xpIn = acc.xp_in_level || 0;
+  const xpNext = acc.xp_to_next || 10;
+  const badge = document.getElementById("levelBadge");
+  if (badge) {
+    badge.textContent = "Lv." + level;
+    badge.setAttribute("style", levelBadgeStyle(level));
+  }
+  const fill = document.getElementById("xpBarFill");
+  const txt = document.getElementById("xpText");
+  if (fill) fill.style.width = Math.min(100, Math.round(xpIn / xpNext * 100)) + "%";
+  if (txt) txt.textContent = xpIn + "/" + xpNext;
+}
+
+function renderXp() {
+  fetch("/api/accounts/" + encodeURIComponent(phone))
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      const acc = d.account || {};
+      renderLevelInfo(acc);
+    })
+    .catch(function () {});
+}
+
+function renderWarnings() {
+  fetch("/api/me/status")
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      const list = d.warnings || [];
+      const el = document.getElementById("warnList");
+      if (!el) return;
+      el.innerHTML = "";
+      if (list.length === 0) {
+        el.innerHTML = '<div class="hist-empty">暂无劝告或警告记录</div>';
+        return;
+      }
+      list.forEach(function (w) {
+        const row = document.createElement("div");
+        row.className = "hist-row";
+        let label, color;
+        if (w.status === "pending") { label = "劝告（待处理）"; color = "#e8a23a"; }
+        else if (w.status === "approved") { label = "警告（已生效）"; color = "#b02a2a"; }
+        else { label = "已撤销"; color = "#999"; }
+        const tag = document.createElement("span");
+        tag.style.cssText = "font-weight:600;color:" + color + ";margin-right:8px;white-space:nowrap;";
+        tag.textContent = label;
+        const title = document.createElement("span");
+        title.className = "hist-title";
+        title.textContent = w.reason || "（未填写原因）";
+        const time = document.createElement("span");
+        time.className = "hist-time";
+        time.textContent = w.time || "";
+        row.appendChild(tag);
+        row.appendChild(title);
+        row.appendChild(time);
+        el.appendChild(row);
+      });
+    })
+    .catch(function () {});
+}
+
+
+function renderHistory() {
+  const list = pruneHistory((loadHistory()[phone]) || []);
+  const el = document.getElementById("historyList");
+  el.innerHTML = "";
+  if (list.length === 0) {
+    el.innerHTML = '<div class="hist-empty">暂无浏览记录</div>';
+    return;
+  }
+  list.forEach(e => {
+    const row = document.createElement("div");
+    row.className = "hist-row";
+    const title = document.createElement("span");
+    title.className = "hist-title";
+    title.textContent = e.title;
+    const time = document.createElement("span");
+    time.className = "hist-time";
+    time.textContent = e.time;
+    const del = document.createElement("button");
+    del.className = "hist-del";
+    del.textContent = "删除";
+    del.onclick = () => delHistory(e.ts);
+    row.appendChild(title);
+    row.appendChild(time);
+    row.appendChild(del);
+    el.appendChild(row);
+  });
+}
+
+function delHistory(ts) {
+  const hist = loadHistory();
+  hist[phone] = (hist[phone] || []).filter(e => e.ts !== ts);
+  saveHistory(hist);
+  renderHistory();
+  toast("已删除该条记录");
+}
+
+function clearHistory() {
+  const hist = loadHistory();
+  hist[phone] = [];
+  saveHistory(hist);
+  renderHistory();
+  toast("已清空浏览历史");
+}
+
+// 保存资料
+document.getElementById("btnSave").onclick = function () {
+  const accs = loadAccounts();
+  const acc = accs[phone] || {};
+  const oldNick = acc.nickname || "";
+  const newNick = document.getElementById("nickInput").value.trim();
+  acc.nickname = newNick;
+  acc.signature = document.getElementById("sigInput").value.trim();
+  accs[phone] = acc;
+  saveAccounts(accs);
+  syncAccount(acc);
+  renderAvatar();
+  toast("资料已保存");
+  // 成就：修改昵称
+  if (newNick && newNick !== oldNick) grantAchievement("nickname");
+};
+
+// 上传头像（缩放到 128×128 后存入本地）
+document.getElementById("btnUpload").onclick = function () {
+  document.getElementById("avatarInput").click();
+};
+document.getElementById("avatarInput").addEventListener("change", function (e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function (ev) {
+    const img = new Image();
+    img.onload = function () {
+      const canvas = document.createElement("canvas");
+      canvas.width = canvas.height = 128;
+      const ctx = canvas.getContext("2d");
+      const side = Math.min(img.width, img.height);
+      const sx = (img.width - side) / 2, sy = (img.height - side) / 2;
+      ctx.drawImage(img, sx, sy, side, side, 0, 0, 128, 128);
+      const dataUrl = canvas.toDataURL("image/png");
+      const accs = loadAccounts();
+      const acc = accs[phone] || {};
+      acc.avatar = dataUrl;
+      accs[phone] = acc;
+      saveAccounts(accs);
+      syncAccount(acc);
+      renderAvatar();
+      toast("头像已更新");
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+  e.target.value = "";
+});
+
+document.getElementById("btnClear").onclick = clearHistory;
+document.getElementById("btnLogout").onclick = function () {
+  localStorage.removeItem(CURRENT_USER_KEY);
+  localStorage.removeItem("gj_token");
+  localStorage.removeItem("gj_admin_token");
+  location.href = "index.html";
+};
+
+if (readOnly) {
+  renderReadOnlyProfile();
+} else {
+  renderProfile();
+}
+
+function renderReadOnlyProfile() {
+  document.getElementById("nickInput").disabled = true;
+  document.getElementById("sigInput").disabled = true;
+  document.getElementById("btnSave").style.display = "none";
+  document.getElementById("btnUpload").style.display = "none";
+  document.querySelector(".avatar-actions").style.display = "none";
+  document.getElementById("btnLogout").style.display = "none";
+  document.getElementById("warnCard").style.display = "none";
+  document.getElementById("historyCard").style.display = "none";
+  document.querySelector("header h1").textContent = "TA 的个人中心";
+
+  const url = viewUid
+    ? "/api/accounts/uid/" + encodeURIComponent(viewUid)
+    : "/api/accounts/" + encodeURIComponent(viewUser);
+  fetch(url)
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      const acc = d.account || {};
+      document.getElementById("profilePhone").textContent = acc.phone || "已隐藏";
+      document.getElementById("profileUid").textContent = (acc.uid != null && acc.uid !== "") ? acc.uid : "未分配";
+      renderLevelInfo(acc);
+      document.getElementById("nickInput").value = acc.nickname || "";
+      document.getElementById("sigInput").value = acc.signature || "";
+      const box = document.getElementById("avatarBig");
+      box.innerHTML = "";
+      if (acc.avatar) { const img = document.createElement("img"); img.src = acc.avatar; box.appendChild(img); }
+      else { box.textContent = (acc.nickname || "游").charAt(0); }
+      document.getElementById("nickInput").placeholder = "未设置昵称";
+      document.getElementById("sigInput").placeholder = "未设置签名";
+    })
+    .catch(function () {});
+}
+
+
+</script>
+</body>
+</html>

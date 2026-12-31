@@ -1,0 +1,25 @@
+# 密钥与个人数据，不要提交到 git
+config.json
+records.db
+
+# Python 虚拟环境与缓存
+.venv/
+__pycache__/
+*.pyc
+
+# 分发与编译产物（可能内含密钥）
+dist/
+分发版/
+*.exe
+
+# 过期的注释版
+server_annotated.py
+server_annotated.zip
+
+# 部署文档（含服务器地址等信息）
+*.txt
+功能与技术汇总.md
+更新日志.md
+说明文档.md
+说明文档.docx
+00-先读我.txt
